@@ -1,0 +1,29 @@
+routes/user.js 
+importjwtfrom"jsonwebtoken"; 
+importnodemailerfrom"nodema 
+iler"; 
+ 
+importdotenvfrom'dotenv'; 
+import{User}from"../models/User.js"; 
+ 
+dotenv.config(); 
+constrouter=express.Router(); 
+ 
+//Middlewaretoverifyuser 
+constverifyUser=async(req,res,next)=>{ try { 
+consttoken=req.cookies.token; if 
+(!token) { 
+returnres.json({status:false,message:"notoken"}); 
+} 
+constdecoded=awaitjwt.verify(token,process.env.KE 
+Y); req.user = decoded; 
+next(); 
+} catch 
+(err) { 
+returnres.json( 
+err); 
+} 
+}; 
+ 
+//Getuserprofile 
+router.get('/userprofile',verifyUser,async(req,res
